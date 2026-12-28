@@ -24,6 +24,7 @@ import type { Route } from "./+types/root";
 import { LogoSpinner } from "@/components/common/logo-spinner";
 // lib
 import { isStaleAssetError, recoverFromStaleAsset } from "@/lib/stale-asset-error";
+import { TIME_BASED_THEME_INIT_SCRIPT } from "@/lib/time-based-theme";
 // local
 import { CustomErrorComponent } from "./error";
 // fonts
@@ -67,6 +68,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
+        <script dangerouslySetInnerHTML={{ __html: TIME_BASED_THEME_INIT_SCRIPT }} />
         <Meta />
         <Links />
       </head>

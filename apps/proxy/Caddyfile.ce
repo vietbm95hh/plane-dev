@@ -35,5 +35,13 @@
 }
 
 {$SITE_ADDRESS} {
+	# Support deployments mounted below a path prefix (for example,
+	# https://host.example/gtinx-plane). Strip the prefix before applying the
+	# normal API/auth/static/object-storage routing rules.
+	redir /gtinx-plane /gtinx-plane/ permanent
+	handle_path /gtinx-plane/* {
+		import plane_proxy
+	}
+
 	import plane_proxy
 }

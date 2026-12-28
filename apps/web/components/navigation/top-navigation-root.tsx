@@ -11,7 +11,6 @@ import Link from "next/link";
 import { useTranslation } from "@gtinx-plane/i18n";
 import { cn } from "@gtinx-plane/utils";
 import { TopNavPowerK } from "@/components/navigation";
-import { HelpMenuRoot } from "@/components/workspace/sidebar/help-section/root";
 import { UserMenuRoot } from "@/components/workspace/sidebar/user-menu-root";
 import { WorkspaceMenuRoot } from "@/components/workspace/sidebar/workspace-menu-root";
 import { useAppRailPreferences } from "@/hooks/use-navigation-preferences";
@@ -20,8 +19,7 @@ import { IconButton } from "@makeplane/propel/elements/icon-button";
 import { InboxOutline } from "@makeplane/propel/icons";
 import useSWR from "swr";
 import { useWorkspaceNotifications } from "@/hooks/store/notifications";
-// local imports
-import { StarUsOnGitHubLink } from "@/app/(all)/[workspaceSlug]/(projects)/star-us-link";
+import { HeaderDateTimeWeather } from "./header-date-time-weather";
 
 export const TopNavigationRoot = observer(function TopNavigationRoot() {
   const { t } = useTranslation();
@@ -91,8 +89,7 @@ export const TopNavigationRoot = observer(function TopNavigationRoot() {
             </span>
           </IconButton>
         </Tooltip>
-        <HelpMenuRoot />
-        <StarUsOnGitHubLink />
+        <HeaderDateTimeWeather />
         <UserMenuRoot />
       </div>
     </div>

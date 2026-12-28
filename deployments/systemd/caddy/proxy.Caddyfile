@@ -15,6 +15,23 @@
 		max_size {$FILE_SIZE_LIMIT:5242880}
 	}
 
+	# Support deployments mounted below /gtinx-plane by stripping the prefix
+	# before forwarding to the API, auth, static, storage, or web service.
+	redir /gtinx-plane /gtinx-plane/ permanent
+	handle_path /gtinx-plane/* {
+		request_body {
+			max_size {$FILE_SIZE_LIMIT:5242880}
+		}
+
+		reverse_proxy /spaces/* 127.0.0.1:3202
+		reverse_proxy /god-mode/* 127.0.0.1:3201
+		reverse_proxy /live/* 127.0.0.1:3100
+		reverse_proxy /api/* 127.0.0.1:8000
+		reverse_proxy /auth/* 127.0.0.1:8000
+		reverse_proxy /static/* 127.0.0.1:8000
+		reverse_proxy /* 127.0.0.1:3200
+	}
+
 	redir /spaces /spaces/ permanent
 	reverse_proxy /spaces/* 127.0.0.1:3202
 
